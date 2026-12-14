@@ -104,6 +104,8 @@ textarea{width:100%;font:14px/1.6 inherit;font-family:inherit;margin-top:10px;pa
 .hint{font-size:14px;color:var(--ochre);margin:-6px 0 4px}
 .mk{pointer-events:none}
 .mbn{margin:0 0 4px;font-size:12px;color:var(--mute);text-align:center}
+.diary{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px;padding:14px 14px 12px;background:repeating-linear-gradient(var(--bg) 0 26px,var(--line) 26px 27px);border:1px solid var(--line);border-radius:6px;font-style:italic}
+.diary .av{flex:none;width:46px}.diary b{display:block;font-style:normal;color:var(--ochre);font-size:13px;letter-spacing:.08em;margin-bottom:2px}.diary p{margin:0;font-size:15.5px;line-height:27px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cp"><circle cx="50" cy="50" r="43.5"/></clipPath></defs></svg>
 <main class="wrap" id="app" aria-live="polite"></main>
@@ -630,13 +632,12 @@ const RETURN = { title: '回到狮群', who: ['mom'],
 /* ================= 巡护日志 ================= */
 const PATROL = {
  routine: [
-  '巡护队沿河岸巡逻了一圈，记录到一对鞍嘴鹳和一群水羚。',
-  '巡护队在下游拆除了两个钢丝套。',
-  '巡护车停在河对岸。星巴用望远镜看了很久，在本子上写了几行字。',
-  '巡护队清点了河湾的河马：二十三头。',
-  '夜间巡逻，红外相机拍到了一只穿过河岸的豹。',
-  '巡护队和附近村子的长老坐下来，谈了一下午放牧的边界。',
-  '巡护队在河边捡走了一堆游客留下的塑料瓶。'
+  '我们沿河巡了一圈，看到一对鞍嘴鹳和一小群水羚。',
+  '在下游的兽道上拆了两个钢丝套。',
+  '数了数河湾的河马，二十三头。',
+  '红外相机拍到一只夜里过河的豹，就在上游不到一公里。',
+  '下午和附近村子的长老坐了一会儿，谈放牧的边界。',
+  '在河边捡走了一袋塑料瓶。'
  ],
  grazing: '巡护队在保护地边界拦住了一群越界的牛，把它们赶了回去。牛群没能靠近河边。',
  snare: '巡护队在河边的兽道上拆除了一排钢丝套，一共十一个。',
@@ -753,12 +754,65 @@ function makeEngine(D, rng) {
     }
   }
 
+  /* ---------- 星巴巡护日记：第一人称，按这一局发生的事来写 ---------- */
+  function diaryFor(stopped, patrol) {
+    const M = D.MOTHER.cn, me = S.cn, w = S.week;
+    const al = alive(), n = al.length + 1;
+    const recent = S.log.slice(S.lastWeekLog || 0);
+    const lines = [];
+    if (S.openOff == null) S.openOff = Math.floor(rng() * 4);
+    lines.push((['清晨，我把车停在河对岸，熄了火，用望远镜沿着灌丛一点一点找。',
+      '天刚亮，河面上还有雾。我在老位置停下车，等了快一个小时。',
+      '傍晚的光很好。我关掉发动机，摇下车窗，听着河水的声音等她出现。',
+      '今天巡护绕了远路，回来时太阳已经偏西。我在河湾边停了一会儿。'])[(w + S.openOff) % 4]);
+    if (w === 1) {
+      lines.push(`灌丛深处传出几声很细的叫声。${M}这几天一直守在河边不远走，我猜她生了。`);
+      lines.push('我没有靠近。刚出生的幼崽受不得打扰，母狮一旦觉得窝不安全，就会叼着它们搬走。');
+    } else {
+      lines.push({
+        good: `${M}从草里走出来，肚子鼓鼓的，嘴边还有血迹。这一周她打猎很顺。`,
+        poor: `${M}看起来有些累，只叼回来一只小羚羊，吃完就趴下了。`,
+        none: `${M}瘦了，走路时看得见肋骨。这一周她好像一直没打到东西。`
+      }[S.hunt_] || `${M}在河边喝水，抬头朝我的车看了一眼，又低下头去。`);
+      const deaths = recent.filter(l => S.sibs.some(s => !s.alive && l.t.startsWith(s.cn)));
+      if (deaths.length) {
+        lines.push(`我数了好几遍，窝边只剩${n > 1 ? `${'零一两三四'[n]}只幼崽` : `${me}一只`}了。${S.sibs.filter(s => !s.alive && deaths.some(l => l.t.startsWith(s.cn))).map(s => s.cn).join('和')}不见了。${M}在灌丛边来回走，低声叫了很久。`);
+      } else if (recent.some(l => l.t.includes('搬到了'))) {
+        lines.push(`她又换了窝，这回在${D.DENS[S.den].cn}的灌丛。${n > 1 ? `${'零一两三四'[n]}只幼崽都跟过去了` : `${me}一步不落地跟着她`}。`);
+      } else if (recent.some(l => l.t.includes('受了伤'))) {
+        lines.push(`${me}走路有点不稳，像是受了伤。我在本子上记了一笔，明天再来看。`);
+      }
+      const solo = n === 1;
+      const stage = w <= 2 ? (solo ? `窝里只有${me}一只，小小的一团，偶尔把头探出来。` : `幼崽还很小，只看得到灌丛里挤成一团的小毛球，偶尔有一只把头探出来。`)
+        : w <= 3 ? `${solo ? me : '幼崽'}开始摇摇晃晃地走出窝口，走几步就摔一跤。`
+        : w <= 5 ? (solo ? `${me}一个人在窝边玩，追着${M}的尾巴尖扑来扑去。` : `幼崽已经敢在窝边打闹了，追着${M}的尾巴尖扑来扑去。`)
+        : w <= 7 ? `${solo ? me : '幼崽'}能跟着${M}走一段路了，一路上东闻西嗅，掉了队又急急忙忙追上去。`
+        : `${solo ? me + '快' : '它们快'}两个月大了。北边平原上，狮群的吼声一夜比一夜近。`;
+      lines.push(stage);
+      const top = ['alert', 'bond', 'body', 'hunt'].sort((a, b) => S[b] - S[a])[0];
+      const TR = {
+        alert: [`${me}总是第一个抬头，风一变，它的耳朵就转过去。`, `有只秃鹫从头顶飞过，${me}立刻趴低了身子。这只小家伙很警觉。`, `${me}常常趴在窝口，一动不动地盯着河面。`],
+        bond: [`${me}几乎不离开${M}，连睡觉都要压着她的爪子。`, `${M}一起身，${me}就跟着站起来。`, `我看见${M}低头舔了${me}很久，它一点也不躲。`],
+        body: [`${me}在打闹里很少吃亏，被扑倒了总是第一个爬起来。`, `${me}比上周壮了一圈，走路也稳多了。`, `${me}爬上了窝边的一块石头，又自己跳了下来。`],
+        hunt: [`${me}对会动的东西特别着迷，一只蚂蚱能追半天。`, `${me}压低身子，偷偷靠近${M}甩动的尾巴，扑得很准。`, `${me}叼着一根树枝甩来甩去，像在对付一只猎物。`]
+      }[top];
+      lines.push(TR[w % 3]);
+    }
+    if (stopped) lines.push({
+      grazing: '下午我们在保护地边界拦下了一群越界的牛，一直把它们赶回去。离河边的窝，只差不到两公里。',
+      snare: '巡护队在河边的兽道上拆了十一个钢丝套。如果晚来几天，套住的可能就是她。',
+      poison: '我们发现了一具被人动过的牛尸，连夜拖走烧掉了。这种事我最怕。'
+    }[stopped]);
+    else lines.push('巡护记录：' + patrol);
+    return lines.join('');
+  }
+
   /* ---------- 周开始 ---------- */
   function startWeek() {
     S.week++;
     const notes = [];
     if (S.week > 1) {
-      const hunt = rng();
+      const hunt = rng(); S.hunt_ = hunt < .6 ? 'good' : hunt < .85 ? 'poor' : 'none';
       let df = -2;
       if (hunt < .6) { df += 2; notes.push(`${D.MOTHER.cn}这周打到了猎物，奶水充足。`); }
       else if (hunt < .85) { df += 0; notes.push(`${D.MOTHER.cn}这周只打到一只小羚羊。`); }
@@ -774,18 +828,20 @@ function makeEngine(D, rng) {
     }
     if (S.food <= 2 && S.hungerN < 2) { S.hungerN++; q.unshift('T:hunger'); }
     // 巡护：人为威胁可能被提前化解
-    let patrol = pick(D.PATROL.routine);
+    let patrol = pick(D.PATROL.routine), stopped = null;
     for (let i = 0; i < q.length; i++) {
       const k = q[i].slice(2);
       if (q[i].startsWith('T:') && TUNE.patrol[k] && rng() < TUNE.patrol[k]) {
-        patrol = D.PATROL[k]; q[i] = 'G'; S.patrolLog.push(S.week);
+        patrol = D.PATROL[k]; stopped = k; q[i] = 'G'; S.patrolLog.push(S.week);
         if (k === 'poison') S.flags.poisonDone = 1;
         S.log.push({ day: (S.week - 1) * 7 + 1, t: { grazing: '巡护队拦下了越界的牛群。', snare: '巡护队拆除了河边的钢丝套。', poison: '巡护队移走了投了毒的牛尸。' }[k] });
       }
     }
     S.queue = q; S.queue.i = -1; S.queue.total = q.length;
     if (S.hp <= 0) die('饥饿与伤病', '你太虚弱了，再也没能站起来。');
-    return { kind: 'week', week: S.week, scene: D.WEEKS[S.week - 1], notes, patrol };
+    const diary = S.dead ? '' : diaryFor(stopped, patrol);
+    S.lastWeekLog = S.log.length;
+    return { kind: 'week', week: S.week, scene: D.WEEKS[S.week - 1], notes, patrol, diary };
   }
 
   /* ---------- 生成事件 ---------- */
@@ -1477,8 +1533,8 @@ function step() {
     cur = null;
     if (E.S.dead) return deathCard();
     return render(`<section class="card wk"><p class="day">第 ${(x.week - 1) * 7 + 1}–${x.week * 7} 天</p><h2>第 ${x.week} 周</h2>
-     <p class="scene">${esc(x.scene)}</p>${x.notes.map(n => `<p class="txt">${esc(n)}</p>`).join('')}
-     <div class="log">${av('patrol', '巡护日志', 'sm')}<p><b>巡护日志</b>${esc(x.patrol)}</p></div>
+     <p class="scene">${esc(x.scene)}</p>
+     <div class="diary">${av('simba', '', 'sm')}<div><b>星巴巡护日记 · 第 ${x.week} 周</b><p>${esc(x.diary)}</p></div></div>
      <button class="go" data-a="next">继续</button></section>`, true, { momAway: true, truck: 'patrol', truckX: 60 + Math.random() * 280 });
   }
   cur = x; show();
