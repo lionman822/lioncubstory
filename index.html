@@ -1541,7 +1541,7 @@ function report() {
   const S = E.S, type = E.mbti(), M = D.MOTHER.cn;
   const survived = !S.dead;
   const days = survived ? 56 : S.dead.day;
-  const bars = E.mbtiDetail().map(d => { const pa = d.pct, lead = d.letter, lp = lead === d.a ? pa : 100 - pa; return `<div class="mb"><span>${D.MBTI_TXT[d.a]} ${d.a}</span><div class="b"><i style="width:${pa}%"></i></div><span>${d.b} ${D.MBTI_TXT[d.b]}</span></div><p class="mbn">${pa === 50 ? `两边各半，按体格与羁绊判为${D.MBTI_TXT[lead]}` : d.weak ? `倾向不明显（${D.MBTI_TXT[lead]} ${lp}%）` : `${D.MBTI_TXT[lead]} ${lp}%`}</p>`; }).join('');
+  const bars = E.mbtiDetail().map(d => { const pa = d.pct, lead = d.letter, lp = lead === d.a ? pa : 100 - pa; return `<div class="mb"><span>${D.MBTI_TXT[d.a]} ${d.a}</span><div class="b"><i style="width:${pa}%"></i></div><span>${d.b} ${D.MBTI_TXT[d.b]}</span></div><p class="mbn">${pa === 50 ? `两边各半，按属性判为${D.MBTI_TXT[lead]}` : d.weak ? `倾向不明显（${D.MBTI_TXT[lead]} ${lp}%）` : `${D.MBTI_TXT[lead]} ${lp}%`}</p>`; }).join('');
   const nl = note();
   const fam = S.sibs.map(s => `<li>${s.cn} ${s.name}（${SX(s.sex)}）：${s.alive ? '活到了第八周' : `第 ${s.day} 天，${s.cause}`}</li>`).join('');
   const st = D.STATS.map(([k, n]) => `<span class="chip">${n} ${S[k]}</span>`).join('');
