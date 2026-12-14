@@ -676,7 +676,7 @@ const DIARY = {
  ],
  hunt: {
   good: ['{M}肚子鼓鼓的，嘴边还有血迹，这一周她打猎很顺。', '她这周吃得饱，奶水足，幼崽们肚子都是圆的。', '{M}傍晚拖回半条猎物的后腿，幼崽围着闻了很久。', '她看起来精神很好，毛色也亮了。'],
-  poor: ['{M}看起来有些累，这周只打到一只小羚羊。', '她的肚子不太鼓，奶水大概不多。', '{M}出去了一整天，回来时什么也没叼着。'],
+  poor: ['{M}看起来有些累，这周只打到一只很小的猎物。', '她的肚子不太鼓，奶水大概不多。', '{M}出去了一整天，回来时什么也没叼着。'],
   none: ['{M}瘦了，走路时看得见肋骨。这一周她好像一直没打到东西。', '她的步子很慢，在窝边一躺就是半天。', '幼崽围着她找奶，她翻了个身，没有起来。']
  },
  stage: {
@@ -719,6 +719,14 @@ const DIARY = {
   snare: ['{M}后腿上有一道钢丝勒过的伤，兽医处理过了，她走路还有点瘸。', '{M}的腿伤好了一些，又开始出去打猎了。'],
   poison: ['{M}在那块牛肉前站了很久，最后没有吃，带着幼崽走了。', '{M}没有碰那块肉。我松了一口气。'],
   hunger: ['幼崽们挤在{M}肚子下面，谁都不肯松口。', '{M}傍晚终于拖回了猎物，幼崽这才吃饱。']
+ },
+ // 巡护工作：拦牛群、羊群，清除套索和垃圾（只写人的活动，不写其他动物）
+ patrol: {
+  cattle: ['下午我们在保护地边界拦下了一群越界的牛，一路赶回了村子那边。', '清早有人把牛群往河边赶，我们在半路截住了，牛群离窝不到两公里。', '又有一群牛越过了边界。我们把牛赶回去，记下了牧人的名字。'],
+  sheep: ['一群羊翻过了边界的土坡，我们和牧羊的孩子一起把羊赶了回去。', '中午拦下一大群山羊和绵羊，羊群已经啃到了河边的灌丛。', '我们在边界上守了一个下午，挡回了两群想进来吃草的羊。'],
+  snare: ['在河边的兽道上拆了十一个钢丝套，最近的一个离窝只有几百米。', '巡护队一早沿河搜了一遍，拆下四个新下的钢丝套。', '收回来的钢丝套堆在车斗里，一共七个，全部带回营地销毁。'],
+  litter: ['在河岸上捡走了一袋塑料瓶和破渔网。', '清理了上游冲下来的垃圾，有塑料袋、旧轮胎，还有一截铁丝。', '把河湾边的一堆塑料袋捡干净了。母狮带幼崽喝水就在这一段。'],
+  poison: ['我们发现了一具被人动过的牛尸，连夜拖走烧掉了。这种事我最怕。']
  },
  // 成长事件后的观察
  growth: {
@@ -852,12 +860,17 @@ function makeEngine(D, rng) {
     return x.replaceAll('{M}', D.MOTHER.cn).replaceAll('{me}', S.cn).replaceAll('{den}', D.DENS[S.den].cn)
       .replaceAll('{n}', CN[vars.n] || vars.n).replaceAll('{S}', vars.S || '').replaceAll('{X}', vars.X || '');
   }
-  function diaryFor() {
+  function diaryFor(stopped) {
     const Y = D.DIARY, w = S.week, al = alive(), n = al.length + 1, solo = n === 1;
     const ev = S.dEv || []; S.dEv = [];
     const V = { n };
     const out = [];
-    if (w === 1) return dline(Y.stage[1], V);
+    // 巡护：被提前化解的威胁写具体经过，否则从四类日常工作里挑一样，同类不连着写
+    const pk = stopped === 'grazing' ? 'cattle' : stopped === 'snare' ? 'snare' : stopped === 'poison' ? 'poison'
+      : ['cattle', 'sheep', 'snare', 'litter'].filter(k => k !== S.lastPatrol)[Math.floor(rng() * 3)];
+    S.lastPatrol = pk;
+    const pl = dline(Y.patrol[pk], V) || dline(Y.patrol.litter.concat(Y.patrol.sheep, Y.patrol.cattle, Y.patrol.snare), V);
+    if (w === 1) return dline(Y.stage[1], V) + pl;
     out.push(dline(Y.open, V));
     out.push(dline(Y.hunt[S.hunt_] || Y.hunt.poor, V));
     // 上一周发生的事，重要的在前
@@ -872,6 +885,7 @@ function makeEngine(D, rng) {
     const st = Y.stage[w] || []; out.push(dline(solo ? st.slice(1) : st.slice(0, 1), V));
     // 事少的一周，补一句对玩家幼崽的观察
     if (out.filter(Boolean).length < 5) { const top = ['alert', 'bond', 'body', 'hunt'].sort((a, b) => S[b] - S[a])[0]; out.push(dline(Y.trait[top], V)); }
+    out.push(pl);
     return out.filter(Boolean).join('');
   }
 
@@ -907,7 +921,7 @@ function makeEngine(D, rng) {
     }
     S.queue = q; S.queue.i = -1; S.queue.total = q.length;
     if (S.hp <= 0) die('饥饿与伤病', '你太虚弱了，再也没能站起来。');
-    const diary = S.dead ? '' : diaryFor();
+    const diary = S.dead ? '' : diaryFor(stopped);
     S.lastWeekLog = S.log.length;
     return { kind: 'week', week: S.week, scene: D.WEEKS[S.week - 1], notes, patrol, diary };
   }
