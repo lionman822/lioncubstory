@@ -660,6 +660,93 @@ const MBTI_DESC = {
 
 if (typeof module !== 'undefined') module.exports = { MOTHER, NAMES, STATS, DENS, WEEKS, LATIN, THREATS, SNAKES, GROWTH, MOVES, RETURN, PATROL, MBTI_TXT, MBTI_DESC };
 
+/* ================= 星巴巡护日记 =================
+   只写母狮和幼崽。{M}=母亲 {me}=玩家 {S}=事件里的兄弟姐妹 {X}=不见了的幼崽 {n}=幼崽数（中文） {den}=窝
+   每条都是多个说法，同一局里用过的不再用 */
+const DIARY = {
+ open: [
+  '我找到{M}时，她正趴在{den}的灌丛边，眼睛半闭着。',
+  '{M}今天在河边喝水，喝几口就抬头望一眼灌丛。',
+  '远远就看见{M}的耳朵在草尖上转来转去。',
+  '{M}躺在树荫里，尾巴尖一下一下地甩。',
+  '{M}在窝口来回走了两趟，才肯趴下。',
+  '{M}今天一直守在窝边，哪儿也没去。',
+  '我等了很久，{M}才从灌丛里钻出来伸懒腰。',
+  '{M}坐在河岸上，背对着太阳，望着上游。'
+ ],
+ hunt: {
+  good: ['{M}肚子鼓鼓的，嘴边还有血迹，这一周她打猎很顺。', '她这周吃得饱，奶水足，幼崽们肚子都是圆的。', '{M}傍晚拖回半条猎物的后腿，幼崽围着闻了很久。', '她看起来精神很好，毛色也亮了。'],
+  poor: ['{M}看起来有些累，这周只打到一只小羚羊。', '她的肚子不太鼓，奶水大概不多。', '{M}出去了一整天，回来时什么也没叼着。'],
+  none: ['{M}瘦了，走路时看得见肋骨。这一周她好像一直没打到东西。', '她的步子很慢，在窝边一躺就是半天。', '幼崽围着她找奶，她翻了个身，没有起来。']
+ },
+ stage: {
+  1: ['灌丛深处传出几声很细的叫声。{M}这几天一直守在河边，我猜她生了。我没有靠近。'],
+  2: ['幼崽还很小，只看得到灌丛里挤成一团的小毛球。', '窝里只有{me}一只，小小的一团。'],
+  3: ['幼崽开始摇摇晃晃地走出窝口，走几步就摔一跤。', '{me}开始摇摇晃晃地走出窝口，走几步就摔一跤。'],
+  4: ['幼崽身上的斑点很清楚，在窝边滚来滚去。', '{me}身上的斑点很清楚，一个人在窝边滚来滚去。'],
+  5: ['幼崽已经敢在窝边打闹了，追着{M}的尾巴尖扑来扑去。', '{me}追着{M}的尾巴尖扑来扑去，一玩就是一下午。'],
+  6: ['幼崽能跟着{M}走一段路了，掉了队又急急忙忙追上去。', '{me}能跟着{M}走一段路了，掉了队又急急忙忙追上去。'],
+  7: ['幼崽一天比一天能走，{M}去河边喝水，它们也跟着去了。', '{M}去河边喝水，{me}也跟着去了，一步不落。'],
+  8: ['它们快两个月大了。北边平原上，狮群的吼声一夜比一夜近。', '{me}快两个月大了。北边平原上，狮群的吼声一夜比一夜近。']
+ },
+ trait: {
+  alert: ['{me}总是第一个抬头，风一变，它的耳朵就转过去。', '{me}常常趴在窝口，一动不动地盯着河面。', '一有动静，{me}就立刻趴低身子。'],
+  bond: ['{me}几乎不离开{M}，连睡觉都要压着她的爪子。', '{M}一起身，{me}就跟着站起来。', '我看见{M}低头舔了{me}很久，它一点也不躲。'],
+  body: ['{me}在打闹里很少吃亏，被扑倒了总是第一个爬起来。', '{me}比前几天壮了一圈，走路也稳多了。', '{me}爬上了窝边的一块石头，又自己跳了下来。'],
+  hunt: ['{me}特别爱扑会动的东西，一片落叶能追半天。', '{me}压低身子，偷偷靠近{M}甩动的尾巴，扑得很准。', '{me}叼着一根树枝甩来甩去，像在对付猎物。']
+ },
+ move: ['{M}又换了窝，这回在{den}的灌丛。', '窝换到了{den}。{M}来回走了好几趟才安顿下来。', '{M}把家搬到了{den}的灌丛，原来的窝空了。'],
+ moveAll: ['{n}只幼崽都跟过去了。', '幼崽一只也没落下。'],
+ moveSolo: ['{me}一步不落地跟着她。', '{me}紧紧贴着她的后腿走了过去。'],
+ lost: ['我数了好几遍，窝边只剩{n}只幼崽了。{X}不见了。{M}在灌丛边来回走，低声叫了很久。', '{X}不见了。{M}站在灌丛口叫了一遍又一遍。', '这几天再没看到{X}。{M}夜里叫得很低，很长。'],
+ lostSolo: ['{X}不见了。现在窝里只剩{me}一只。', '{me}成了这一窝唯一的孩子。{X}再也没出现。'],
+ hurt: ['{me}走路有点不稳，身上有一道新伤口。', '{me}趴着的时间比平时长，{M}一直在舔它的伤。', '{me}一瘸一拐的，但还肯跟着{M}走。'],
+ // 平安度过威胁后的观察：只写狮子的样子
+ threat: {
+  leopard: ['{M}这几天守得很紧，天一黑就不再离窝。', '{M}夜里一直醒着，耳朵朝着河对岸。'],
+  hyena: ['{M}在窝边低吼了好几次，幼崽都缩在灌丛最深处。', '窝边的土被刨过。{M}整夜趴在窝口。'],
+  elephant: ['窝边的灌丛被踩倒了一片，{M}带着幼崽挪到了另一头。', '{M}这几天格外安静，一直盯着河边的路。'],
+  buffalo: ['{M}远远地绕了一大圈才回窝，看来是在躲什么。', '{M}回来时气喘吁吁的，幼崽都平安。'],
+  hippo: ['窝边多了一道被压倒的草路，{M}把幼崽往里面挪了挪。', '{M}半夜被惊醒，守着幼崽坐到天亮。'],
+  baboon: ['{M}对着树上龇了好一会儿牙。幼崽都缩在她身下。', '{M}这几天出去打猎的时间短了很多。'],
+  python: ['{M}一直用爪子扒窝边的石缝，像在找什么。', '{M}把幼崽叼到窝的另一头，自己挡在石缝前面。'],
+  snake: ['{M}绕开了窝边的一片落叶堆，幼崽也学着绕开。', '{me}对着草丛哈了好几口气，然后退了回来。'],
+  porcupine: ['{me}的鼻尖上有个小红点，{M}舔了好久。', '{me}好像学乖了，看见草里有窸窣声就躲开。'],
+  croc: ['{M}在河边只喝几口就抬头，幼崽也学着抬头。', '{M}带着幼崽去下游浅滩喝水，不再去深水边。'],
+  flood: ['水退了以后，{M}把窝搬到了高一点的地方。幼崽浑身是泥。', '一场大雨之后，{M}和幼崽都湿透了，挤在一起晒太阳。'],
+  male: ['{M}这几天一直望着下游，耳朵贴着脑袋。', '{M}带着幼崽往上游走了很远，换了地方躲着。'],
+  grazing: ['牛群走后，{M}带着幼崽躲在远处的树下，很晚才回窝。', '{M}这几天吃得很饱，幼崽也胖了一点。'],
+  snare: ['{M}后腿上有一道钢丝勒过的伤，兽医处理过了，她走路还有点瘸。', '{M}的腿伤好了一些，又开始出去打猎了。'],
+  poison: ['{M}在那块牛肉前站了很久，最后没有吃，带着幼崽走了。', '{M}没有碰那块肉。我松了一口气。'],
+  hunger: ['幼崽们挤在{M}肚子下面，谁都不肯松口。', '{M}傍晚终于拖回了猎物，幼崽这才吃饱。']
+ },
+ // 成长事件后的观察
+ growth: {
+  eyes: ['{me}的眼睛睁开了，是蓝灰色的。', '{me}睁开眼睛了，正盯着灌丛外的光看。'],
+  nurse: ['吃奶的时候，{me}总想往最前面挤。', '{M}躺下翻开肚子，幼崽一下子全扑了上去。'],
+  walk: ['{me}第一次自己站起来，走了五步，摔了三次。', '{me}会走路了，一路歪歪扭扭地扑进{M}怀里。'],
+  tail: ['{me}一口咬住了{M}的尾巴尖，被甩出去，又扑了回来。', '{M}的尾巴成了{me}最爱的玩具。'],
+  play: ['{me}和{S}滚成一团，咬耳朵、扑后背，玩了一下午。', '{S}从背后偷袭{me}，两只小家伙撞在一起。'],
+  groom: ['{M}把{me}按在爪子下面从头舔到尾，它的毛全竖了起来。', '{M}舔完{me}，它浑身都是母亲的气味。'],
+  beetle: ['{me}趴在地上，盯着什么东西看了一下午。', '{me}用爪子拨了半天地上的小东西，玩得很认真。'],
+  lizard: ['{me}压低身子在石头边潜行，像模像样。', '{me}扑了个空，下巴磕在石头上，又爬起来。'],
+  roar: ['夜里远处有狮吼，{me}张大嘴学了一声，像猫叫。', '听到远处的吼声，{me}一直竖着耳朵。'],
+  alone: ['{M}出去了一天一夜，幼崽一直趴在窝里等。', '{M}回来时，{me}第一个冲出了灌丛。'],
+  meatsmell: ['{M}回窝时满嘴是血，{me}凑上去舔她的嘴。', '{me}闻着{M}身上猎物的味道，闻了很久。'],
+  thorn: ['{S}被刺挂住了，{me}在旁边急得直叫。', '{me}被刺扎了几下，可还是把{S}弄了出来。'],
+  vulture: ['{me}仰着头看天，看了很久。', '{me}追着地上的影子跑了一圈又一圈。'],
+  mongoose: ['{me}冲着草丛里的什么东西吱吱叫，又吓得退回来。', '{me}今天跑得很快，一路冲回窝里。'],
+  storm: ['下雨的时候，{M}把幼崽圈在身下，一滴也没淋着。', '雷声一响，{me}就钻进了{M}怀里。'],
+  firstmeat: ['我看见{me}第一次啃肉，扯得自己摔了个跟头。', '{me}吃了第一口肉，满脸是血，看起来很得意。'],
+  stalk: ['{me}偷袭{S}成功了，潜行的样子已经有点像{M}。', '{me}和{S}玩起了埋伏，一个扑，一个躲。'],
+  wildebeest: ['{M}这几天一直望着平原，尾巴尖不停地抖。', '{me}爬到石头上，朝平原那边看了很久。'],
+  flies: ['{me}在干土里打了好几个滚，变成了一只灰狮子。', '{M}把{me}耳朵里的小虫一只一只舔掉了。'],
+  giraffe: ['{me}抬头看着什么东西，憋着气，一动不动。', '{me}对着树上哈气，没有人理它。'],
+  mew: ['天黑前{M}低低地叫了一声，{me}马上喵地回应。', '{M}在草里叫，{me}循着声音找过去，蹭了蹭她的脸。']
+ }
+};
+if (typeof module !== 'undefined') module.exports.DIARY = DIARY;
+
 /* 狮途 · 洞穴期 —— 规则引擎（与界面分离，便于模拟测试） */
 function makeEngine(D, rng) {
   rng = rng || Math.random;
@@ -754,57 +841,38 @@ function makeEngine(D, rng) {
     }
   }
 
-  /* ---------- 星巴巡护日记：第一人称，按这一局发生的事来写 ---------- */
-  function diaryFor(stopped, patrol) {
-    const M = D.MOTHER.cn, me = S.cn, w = S.week;
-    const al = alive(), n = al.length + 1;
-    const recent = S.log.slice(S.lastWeekLog || 0);
-    const lines = [];
-    if (S.openOff == null) S.openOff = Math.floor(rng() * 4);
-    lines.push((['清晨，我把车停在河对岸，熄了火，用望远镜沿着灌丛一点一点找。',
-      '天刚亮，河面上还有雾。我在老位置停下车，等了快一个小时。',
-      '傍晚的光很好。我关掉发动机，摇下车窗，听着河水的声音等她出现。',
-      '今天巡护绕了远路，回来时太阳已经偏西。我在河湾边停了一会儿。'])[(w + S.openOff) % 4]);
-    if (w === 1) {
-      lines.push(`灌丛深处传出几声很细的叫声。${M}这几天一直守在河边不远走，我猜她生了。`);
-      lines.push('我没有靠近。刚出生的幼崽受不得打扰，母狮一旦觉得窝不安全，就会叼着它们搬走。');
-    } else {
-      lines.push({
-        good: `${M}从草里走出来，肚子鼓鼓的，嘴边还有血迹。这一周她打猎很顺。`,
-        poor: `${M}看起来有些累，只叼回来一只小羚羊，吃完就趴下了。`,
-        none: `${M}瘦了，走路时看得见肋骨。这一周她好像一直没打到东西。`
-      }[S.hunt_] || `${M}在河边喝水，抬头朝我的车看了一眼，又低下头去。`);
-      const deaths = recent.filter(l => S.sibs.some(s => !s.alive && l.t.startsWith(s.cn)));
-      if (deaths.length) {
-        lines.push(`我数了好几遍，窝边只剩${n > 1 ? `${'零一两三四'[n]}只幼崽` : `${me}一只`}了。${S.sibs.filter(s => !s.alive && deaths.some(l => l.t.startsWith(s.cn))).map(s => s.cn).join('和')}不见了。${M}在灌丛边来回走，低声叫了很久。`);
-      } else if (recent.some(l => l.t.includes('搬到了'))) {
-        lines.push(`她又换了窝，这回在${D.DENS[S.den].cn}的灌丛。${n > 1 ? `${'零一两三四'[n]}只幼崽都跟过去了` : `${me}一步不落地跟着她`}。`);
-      } else if (recent.some(l => l.t.includes('受了伤'))) {
-        lines.push(`${me}走路有点不稳，像是受了伤。我在本子上记了一笔，明天再来看。`);
-      }
-      const solo = n === 1;
-      const stage = w <= 2 ? (solo ? `窝里只有${me}一只，小小的一团，偶尔把头探出来。` : `幼崽还很小，只看得到灌丛里挤成一团的小毛球，偶尔有一只把头探出来。`)
-        : w <= 3 ? `${solo ? me : '幼崽'}开始摇摇晃晃地走出窝口，走几步就摔一跤。`
-        : w <= 5 ? (solo ? `${me}一个人在窝边玩，追着${M}的尾巴尖扑来扑去。` : `幼崽已经敢在窝边打闹了，追着${M}的尾巴尖扑来扑去。`)
-        : w <= 7 ? `${solo ? me : '幼崽'}能跟着${M}走一段路了，一路上东闻西嗅，掉了队又急急忙忙追上去。`
-        : `${solo ? me + '快' : '它们快'}两个月大了。北边平原上，狮群的吼声一夜比一夜近。`;
-      lines.push(stage);
-      const top = ['alert', 'bond', 'body', 'hunt'].sort((a, b) => S[b] - S[a])[0];
-      const TR = {
-        alert: [`${me}总是第一个抬头，风一变，它的耳朵就转过去。`, `有只秃鹫从头顶飞过，${me}立刻趴低了身子。这只小家伙很警觉。`, `${me}常常趴在窝口，一动不动地盯着河面。`],
-        bond: [`${me}几乎不离开${M}，连睡觉都要压着她的爪子。`, `${M}一起身，${me}就跟着站起来。`, `我看见${M}低头舔了${me}很久，它一点也不躲。`],
-        body: [`${me}在打闹里很少吃亏，被扑倒了总是第一个爬起来。`, `${me}比上周壮了一圈，走路也稳多了。`, `${me}爬上了窝边的一块石头，又自己跳了下来。`],
-        hunt: [`${me}对会动的东西特别着迷，一只蚂蚱能追半天。`, `${me}压低身子，偷偷靠近${M}甩动的尾巴，扑得很准。`, `${me}叼着一根树枝甩来甩去，像在对付一只猎物。`]
-      }[top];
-      lines.push(TR[w % 3]);
-    }
-    if (stopped) lines.push({
-      grazing: '下午我们在保护地边界拦下了一群越界的牛，一直把它们赶回去。离河边的窝，只差不到两公里。',
-      snare: '巡护队在河边的兽道上拆了十一个钢丝套。如果晚来几天，套住的可能就是她。',
-      poison: '我们发现了一具被人动过的牛尸，连夜拖走烧掉了。这种事我最怕。'
-    }[stopped]);
-    else lines.push('巡护记录：' + patrol);
-    return lines.join('');
+  /* ---------- 星巴巡护日记：只写母狮和幼崽，紧跟上一周的事，同一局不重复 ---------- */
+  const CN = '零一两三四';
+  function dline(list, vars) {
+    S.dUsed = S.dUsed || new Set();
+    const fresh = list.filter(x => !S.dUsed.has(x));
+    if (!fresh.length) return '';
+    let x = fresh[Math.floor(rng() * fresh.length)]; S.dUsed.add(x);
+    if (!alive().length) x = x.replaceAll('幼崽们', '{me}').replaceAll('幼崽都', '{me}').replaceAll('幼崽', '{me}');
+    return x.replaceAll('{M}', D.MOTHER.cn).replaceAll('{me}', S.cn).replaceAll('{den}', D.DENS[S.den].cn)
+      .replaceAll('{n}', CN[vars.n] || vars.n).replaceAll('{S}', vars.S || '').replaceAll('{X}', vars.X || '');
+  }
+  function diaryFor() {
+    const Y = D.DIARY, w = S.week, al = alive(), n = al.length + 1, solo = n === 1;
+    const ev = S.dEv || []; S.dEv = [];
+    const V = { n };
+    const out = [];
+    if (w === 1) return dline(Y.stage[1], V);
+    out.push(dline(Y.open, V));
+    out.push(dline(Y.hunt[S.hunt_] || Y.hunt.poor, V));
+    // 上一周发生的事，重要的在前
+    const lost = ev.filter(e => e.k === 'lost');
+    if (lost.length) { const X = lost.map(e => e.X).join('和'); out.push(dline(solo ? Y.lostSolo : Y.lost, { n, X })); }
+    if (ev.some(e => e.k === 'hurt')) out.push(dline(Y.hurt, V));
+    const mv = ev.find(e => e.k === 'move');
+    if (mv) out.push(dline(Y.move, V) + dline(solo ? Y.moveSolo : Y.moveAll, V));
+    ev.filter(e => e.k === 'threat').forEach(e => out.push(dline(Y.threat[e.key] || [], V)));
+    ev.filter(e => e.k === 'growth').slice(0, 2).forEach(e => { const s = (Y.growth[e.id] || []).filter(x => !x.includes('{S}') || e.S); out.push(dline(s, { n, S: e.S })); });
+    // 成长阶段：每周不同
+    const st = Y.stage[w] || []; out.push(dline(solo ? st.slice(1) : st.slice(0, 1), V));
+    // 事少的一周，补一句对玩家幼崽的观察
+    if (out.filter(Boolean).length < 5) { const top = ['alert', 'bond', 'body', 'hunt'].sort((a, b) => S[b] - S[a])[0]; out.push(dline(Y.trait[top], V)); }
+    return out.filter(Boolean).join('');
   }
 
   /* ---------- 周开始 ---------- */
@@ -839,7 +907,7 @@ function makeEngine(D, rng) {
     }
     S.queue = q; S.queue.i = -1; S.queue.total = q.length;
     if (S.hp <= 0) die('饥饿与伤病', '你太虚弱了，再也没能站起来。');
-    const diary = S.dead ? '' : diaryFor(stopped, patrol);
+    const diary = S.dead ? '' : diaryFor();
     S.lastWeekLog = S.log.length;
     return { kind: 'week', week: S.week, scene: D.WEEKS[S.week - 1], notes, patrol, diary };
   }
@@ -900,6 +968,7 @@ function makeEngine(D, rng) {
     const sibs = alive(); if (!sibs.length) return null;
     const x = prefer && prefer.alive ? prefer : pick(sibs);
     x.alive = false; x.cause = ev.T ? ev.T.cause : '夭折'; x.day = day();
+    (S.dEv = S.dEv || []).push({ k: 'lost', X: x.cn });
     S.log.push({ day: day(), t: `${x.cn}${x.cause}。` });
     return x;
   }
@@ -913,6 +982,7 @@ function makeEngine(D, rng) {
       S.threats++; S.decisions++;
       if (ev.key === 'poison') S.flags.poisonDone = 1;
       S.log.push({ day: ev.day, t: `${ev.title}：星巴出手相助。` });
+      (S.dEv = S.dEv || []).push({ k: 'threat', key: ev.key });
       const ch = apply(ev.key === 'snare' ? { bond: 1 } : { alert: 1 });
       return { kind: 'rescue', text: ev.rescue, fact: ev.fact, ch };
     }
@@ -925,13 +995,14 @@ function makeEngine(D, rng) {
     S.decisions++;
     tag(c.g, ev.choices);
     if (ev.type === 'move') {
-      S.den = c.den; S.dens.push(c.den);
+      S.den = c.den; S.dens.push(c.den); (S.dEv = S.dEv || []).push({ k: 'move' });
       const ch = apply({ bond: 1 });
       S.log.push({ day: ev.day, t: `搬到了${D.DENS[c.den].cn}的灌丛。` });
       return { ok: true, text: `你在${D.DENS[c.den].cn}的灌丛里最安静。${D.MOTHER.cn}${alive().length ? '看了看你，把其他孩子也搬了过来' : '叼着你钻了进去'}。${D.DENS[c.den].d}。`, ch, fact: ev.fact };
     }
     if (ev.type === 'growth' || ev.type === 'return') {
       const ch = apply(c.d);
+      if (ev.type === 'growth') (S.dEv = S.dEv || []).push({ k: 'growth', id: ev.src.id, S: ev.sib && ev.sib.alive ? ev.sib.cn : '' });
       if (ev.type === 'return') { S.done = true; S.log.push({ day: 56, t: `跟着${D.MOTHER.cn}回到了狮群。` }); }
       else if (ev.src.id === 'eyes' || ev.src.id === 'walk' || ev.src.id === 'firstmeat') S.log.push({ day: ev.day, t: ev.title + '。' });
       return { ok: true, text: fill(c.win, ev), ch, fact: ev.fact };
@@ -948,6 +1019,7 @@ function makeEngine(D, rng) {
       if (c.flag === 'exposed') S.flags.exposed = S.week;
       if (ev.key === 'poison') S.flags.poisonDone = 1;
       S.log.push({ day: ev.day, t: `${ev.title}：平安度过。` });
+      (S.dEv = S.dEv || []).push({ k: 'threat', key: ev.key });
       return { ok: true, text: fill(c.win, ev), ch, fact: ev.fact };
     }
     // 失败
@@ -971,6 +1043,7 @@ function makeEngine(D, rng) {
     text += fill(T.hurt, ev);
     const ch3 = apply({ hp: -2 });
     S.log.push({ day: ev.day, t: `${ev.title}：受了伤。` });
+    (S.dEv = S.dEv || []).push({ k: 'hurt' });
     if (S.hp <= 0) {
       die(T.cause, text);
       return { ok: false, dead: true, text, ch: { ...ch, ...ch3 }, fact: ev.fact };
@@ -1444,7 +1517,7 @@ const MAP = (() => {
 
 /* 狮途 · 洞穴期 —— 界面 */
 (() => {
-const D = { MOTHER, NAMES, STATS, DENS, WEEKS, LATIN, THREATS, SNAKES, GROWTH, MOVES, RETURN, PATROL, MBTI_TXT, MBTI_DESC };
+const D = { DIARY, MOTHER, NAMES, STATS, DENS, WEEKS, LATIN, THREATS, SNAKES, GROWTH, MOVES, RETURN, PATROL, MBTI_TXT, MBTI_DESC };
 const E = makeEngine(D);
 document.querySelector('svg defs').insertAdjacentHTML('beforeend', ART.DEFS);
 const $ = s => document.querySelector(s);
