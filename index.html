@@ -103,6 +103,7 @@ textarea{width:100%;font:14px/1.6 inherit;font-family:inherit;margin-top:10px;pa
 .sp{margin:-4px 0 10px;font-size:13px;color:var(--mute)}.sp span{margin-right:10px}
 .hint{font-size:14px;color:var(--ochre);margin:-6px 0 4px}
 .mk{pointer-events:none}
+.mbn{margin:0 0 4px;font-size:12px;color:var(--mute);text-align:center}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="cp"><circle cx="50" cy="50" r="43.5"/></clipPath></defs></svg>
 <main class="wrap" id="app" aria-live="polite"></main>
@@ -188,7 +189,7 @@ leopard: { w: [1, 8], wt: 3, cause: '被豹叼走', variants: [
    simba: '豹白天多半在树上睡觉，可只要看到草里有东西在动，它就会醒。',
    choices: [
     { t: '悄悄退回窝里', g: 'IJ', b: .74, s: 'alert', dm: { tree: -.1 }, win: '你一点一点退回灌丛深处。树上的尾巴摆了一下午，没有下来。', d: { alert: 2 } },
-    { t: '盯着它看，想弄清楚那是什么', g: 'NP', b: .56, s: 'alert', win: '你盯着它看了很久，看清了它身上一圈一圈的斑。这个样子，你不会再忘记。', d: { alert: 3 } },
+    { t: '盯着它看，想弄清楚那是什么', g: 'NT', b: .56, s: 'alert', win: '你盯着它看了很久，看清了它身上一圈一圈的斑。这个样子，你不会再忘记。', d: { alert: 3 } },
     { t: '跑去把{S}叫回窝里', g: 'EF', b: .6, s: 'body', sib: 1, win: '你把在外面打滚的{S}推回了窝。两只小家伙挤在一起，大气也不敢出。', d: { bond: 2 },
       alt: { t: '趴在原地装睡', g: 'IS', b: .64, s: 'alert', win: '你趴着一动不动，只有耳朵在转。豹换了个姿势，继续睡。', d: { alert: 1 } } }
    ] }
@@ -223,7 +224,7 @@ elephant: { w: [1, 8], wt: 2, cause: '被象群踩死', variants: [
    simba: '象群一旦闻到狮子，护崽的母象会变得很凶。最好的办法通常是不让它们发现。',
    choices: [
     { t: '留在原地不动', g: 'IS', b: .66, s: 'alert', dm: { rock: .16, tree: .1, low: -.06 }, win: '象群从灌丛旁走过，地面一直在震。它们没有停下来。', d: { alert: 2 } },
-    { t: '往高处的坡上爬', g: 'NP', b: .58, s: 'hp', dm: { hi: .12 }, win: '你爬上了坡，从高处看着象群慢慢渡过了河。', d: { alert: 1, body: 1, hp: -1 } },
+    { t: '往高处的坡上爬', g: 'TP', b: .58, s: 'hp', dm: { hi: .12 }, win: '你爬上了坡，从高处看着象群慢慢渡过了河。', d: { alert: 1, body: 1, hp: -1 } },
     { t: '呜咽着找母亲', g: 'EF', b: .62, s: 'bond', win: '{M}叼起你，从灌丛另一侧悄悄绕开了象群。', d: { bond: 2 } }
    ] }
 ], sibLoss: '象群走后，灌丛被踩平了一半。{X}再也没有爬出来。', meLoss: '一头母象闻到了狮子的气味，开始用脚踩灌丛。', hurt: '一截被踩断的树枝砸在你身上，你疼得一整天都站不起来。' },
@@ -235,7 +236,7 @@ buffalo: { w: [1, 8], wt: 2, cause: '被水牛顶死', variants: [
    simba: '水牛记仇，也记得狮子的气味。一只母狮对付不了一群水牛，{M}心里很清楚。',
    choices: [
     { t: '屏住呼吸，不出声', g: 'IJ', b: .66, s: 'alert', dm: { rock: .12 }, win: '老公牛冲着灌丛喷了几下鼻息，跟着牛群走了。', d: { alert: 2 } },
-    { t: '钻进河边的芦苇', g: 'NP', b: .55, s: 'hp', dm: { low: .1 }, win: '芦苇又高又密，水牛找不到你。', d: { alert: 1, hp: -1 } },
+    { t: '钻进河边的芦苇', g: 'NT', b: .55, s: 'hp', dm: { low: .1 }, win: '芦苇又高又密，水牛找不到你。', d: { alert: 1, hp: -1 } },
     { t: '等母亲把它们引开', g: 'SF', b: .64, s: 'bond', win: '{M}没有和水牛硬拼。她在远处现身，把牛群的注意力引了过去，又绕了一大圈回来找你们。', d: { bond: 2 } }
    ] }
 ], sibLoss: '水牛群围住了灌丛。等它们散去，{X}没有回应母亲的呼唤。', meLoss: '水牛围住灌丛，用角挑开了枝条。', hurt: '水牛的蹄子从你身边踏过，你的前腿肿了好几天。' },
@@ -247,7 +248,7 @@ hippo: { w: [1, 8], wt: 2, cause: '被河马踩死', variants: [
    simba: '河马的路是几十年踩出来的，它不会为谁拐弯。',
    choices: [
     { t: '一动不动', g: 'IS', b: .66, s: 'alert', dm: { low: -.18, hi: .16 }, win: '河马从灌丛边擦过，只踩断了几根枝条。', d: { alert: 1 } },
-    { t: '赶紧往灌丛另一头挪', g: 'SJ', b: .66, s: 'hp', dm: { low: -.1 }, win: '你刚挪开，河马就从你刚才趴着的地方踩了过去。', d: { alert: 2, hp: -1 } },
+    { t: '赶紧往灌丛另一头挪', g: 'TJ', b: .66, s: 'hp', dm: { low: -.1 }, win: '你刚挪开，河马就从你刚才趴着的地方踩了过去。', d: { alert: 2, hp: -1 } },
     { t: '叫{S}一起跑', g: 'EF', b: .56, s: 'bond', sib: 1, win: '你推着{S}跑出了灌丛。河马哼了一声，继续走它的路。', d: { bond: 2 },
       alt: { t: '冲出灌丛往外跑', g: 'EP', b: .5, s: 'hp', win: '你跑出灌丛。河马哼了一声，继续走它的路。', d: { hp: -1, body: 1 } } }
    ] }
@@ -261,7 +262,7 @@ baboon: { w: [1, 8], wt: 3, cause: '被狒狒咬死', variants: [
    choices: [
     { t: '缩回窝里，等它们走', g: 'IJ', b: .7, s: 'alert', dm: { hi: -.1 }, win: '狒狒叫了一阵，没看到动静，慢慢走远了。', d: { alert: 2 }, flag: 'exposed' },
     { t: '朝它们龇牙哈气', g: 'ET', b: .5, s: 'body', win: '一只大公狒狒冲过来，又被你的哈气吓得停住。它回头看了看，带着群往河上游去了。', d: { body: 2 }, flag: 'exposed' },
-    { t: '悄悄爬到另一片灌丛', g: 'NP', b: .6, s: 'alert', win: '你在草里爬了很久，换了一片灌丛躲着。狒狒的叫声慢慢停了。', d: { alert: 2, hp: -1 } }
+    { t: '悄悄爬到另一片灌丛', g: 'NT', b: .6, s: 'alert', win: '你在草里爬了很久，换了一片灌丛躲着。狒狒的叫声慢慢停了。', d: { alert: 2, hp: -1 } }
    ] },
  { title: '落单的时候', who: ['baboon'],
    text: '{M}出去打猎已经一天了。几只年轻的公狒狒在灌丛外翻石头找虫子，越翻越近。',
@@ -271,7 +272,7 @@ baboon: { w: [1, 8], wt: 3, cause: '被狒狒咬死', variants: [
     { t: '趴下不动，等{M}回来', g: 'IS', b: .7, s: 'alert', dm: { rock: .1, hi: -.08 }, win: '狒狒翻完了石头，嚼着虫子走开了。天黑前，{M}终于回来了。', d: { alert: 1, bond: 1 } },
     { t: '护在{S}前面', g: 'EF', b: .55, s: 'body', sib: 1, win: '你挡在{S}前面，毛全竖了起来。狒狒看了你一会儿，觉得不值得，走开了。', d: { body: 2, bond: 2 },
       alt: { t: '护住窝口', g: 'EF', b: .52, s: 'body', win: '你挡在窝口，毛全竖了起来。狒狒觉得不值得，走开了。', d: { body: 2 } } },
-    { t: '往树根下面钻', g: 'SJ', b: .66, s: 'alert', dm: { tree: .12 }, win: '你钻进树根下的空洞，狒狒的手够不着。', d: { alert: 2 } }
+    { t: '往树根下面钻', g: 'TJ', b: .66, s: 'alert', dm: { tree: .12 }, win: '你钻进树根下的空洞，狒狒的手够不着。', d: { alert: 2 } }
    ] }
 ], sibLoss: '狒狒走后，{X}没有回到窝里。', meLoss: '一只大公狒狒抓住了你。', hurt: '狒狒抓伤了你的耳朵，你挣脱后逃进了灌丛。' },
 
@@ -282,7 +283,7 @@ python: { w: [1, 3], wt: 3, cause: '被岩蟒缠死', variants: [
    simba: '岩蟒只威胁很小的幼崽。再过几周，你长大了，它就拿你没办法了。',
    choices: [
     { t: '大声呼救', g: 'EF', b: .62, s: 'bond', win: '{M}听到叫声冲了回来，一掌拍在蟒身上。岩蟒缩回了石缝。', d: { bond: 2 } },
-    { t: '跌跌撞撞往外爬', g: 'NP', b: .55, s: 'hp', dm: { rock: -.08 }, win: '你爬得很慢，可还是爬出了它够得着的地方。', d: { body: 1, hp: -1 } },
+    { t: '跌跌撞撞往外爬', g: 'TP', b: .55, s: 'hp', dm: { rock: -.08 }, win: '你爬得很慢，可还是爬出了它够得着的地方。', d: { body: 1, hp: -1 } },
     { t: '把{S}往身后推', g: 'EF', b: .52, s: 'body', sib: 1, dm: { rock: -.06 }, win: '你和{S}滚成一团，爬到了窝的另一头。岩蟒犹豫了一会儿，退了回去。', d: { bond: 2 },
       alt: { t: '缩成一团不动', g: 'IS', b: .55, s: 'alert', dm: { rock: -.08 }, win: '岩蟒在你身边停了一会儿，又滑回了石缝。', d: { alert: 2 } } }
    ] }
@@ -294,7 +295,7 @@ snake: { w: [1, 8], wt: 2, cause: '被毒蛇咬死', snake: 1, variants: [
    fact: '{snakeFact}',
    simba: '马赛马拉的毒蛇很少主动攻击狮子。大多数被咬，是因为不小心碰到了它。',
    choices: [
-    { t: '慢慢后退', g: 'IJ', b: .7, s: 'alert', win: '你一步一步退开。蛇没有追，钻进了草丛深处。', d: { alert: 2 } },
+    { t: '慢慢后退', g: 'TJ', b: .7, s: 'alert', win: '你一步一步退开。蛇没有追，钻进了草丛深处。', d: { alert: 2 } },
     { t: '伸爪子拍一拍它', g: 'NP', b: .45, s: 'alert', win: '你的爪子刚伸出去，蛇已经溜走了。你只拍到了一把草。', d: { alert: 2, hunt: 1 } },
     { t: '叫{S}别过来', g: 'EF', b: .62, s: 'bond', sib: 1, win: '你冲着{S}叫，它停住了。蛇慢慢游进了草丛。', d: { bond: 2 },
       alt: { t: '原地不动，等它离开', g: 'IS', b: .66, s: 'alert', win: '你一动不动。蛇慢慢游走了。', d: { alert: 1 } } }
@@ -319,7 +320,7 @@ croc: { w: [5, 8], wt: 2, cause: '被尼罗鳄拖下水', variants: [
    fact: '尼罗鳄常静静潜在浅水里，只露出眼睛和鼻孔，等动物低头喝水时突然出击。',
    simba: '河边喝水是一天里最危险的几分钟。老狮子喝几口就抬头看一眼。',
    choices: [
-    { t: '喝两口就抬头看看', g: 'SJ', b: .72, s: 'alert', win: '你抬头时，那截“浮木”眨了一下眼睛。你往后一跳，它扑了个空。', d: { alert: 3 } },
+    { t: '喝两口就抬头看看', g: 'TJ', b: .72, s: 'alert', win: '你抬头时，那截“浮木”眨了一下眼睛。你往后一跳，它扑了个空。', d: { alert: 3 } },
     { t: '跟紧{M}，她喝你就喝', g: 'SF', b: .7, s: 'bond', win: '{M}忽然停下，盯着水面低吼一声，带着你们退回了岸上。', d: { bond: 2, alert: 1 } },
     { t: '跑到下游浅滩去玩水', g: 'EP', b: .45, s: 'hp', dm: { low: -.05 }, win: '浅滩的水只到你的肚子，你玩得满身是泥。鳄鱼游不过来。', d: { body: 1, hp: -1 } }
    ] }
@@ -331,7 +332,7 @@ flood: { w: [1, 8], wt: 2, cause: '被洪水冲走', variants: [
    fact: '马赛马拉的雨季常有突发洪水，河水几个小时就能涨上岸。建在低处的狮窝，幼崽可能被淹或被冲走。',
    simba: '这种天气，我也只能在车里等雨停。河水的事，只有{M}能决定。',
    choices: [
-    { t: '往高处爬', g: 'NJ', b: .66, s: 'body', dm: { low: -.2, hi: .22, rock: .05 }, win: '你爬到了一块高地上，浑身湿透，但水没有追上来。', d: { body: 2, hp: -1 } },
+    { t: '往高处爬', g: 'NT', b: .66, s: 'body', dm: { low: -.2, hi: .22, rock: .05 }, win: '你爬到了一块高地上，浑身湿透，但水没有追上来。', d: { body: 2, hp: -1 } },
     { t: '紧紧贴着{M}', g: 'SF', b: .64, s: 'bond', dm: { low: -.15, hi: .2 }, win: '{M}把{?你们一只一只|你}叼到了高处。天亮时，原来的窝已经泡在水里了。', d: { bond: 2 } },
     { t: '咬住{S}的后颈往外拖', g: 'EF', b: .52, s: 'body', sib: 1, dm: { low: -.15, hi: .2 }, win: '你咬着{S}的后颈，学着母亲的样子把它拖上了坡。', d: { body: 2, bond: 2 },
       alt: { t: '躲到树根上', g: 'IN', b: .58, s: 'alert', dm: { low: -.12, tree: .15, hi: .18 }, win: '你爬上一截高出水面的树根，抱着它熬到了天亮。', d: { alert: 1, hp: -1 } } }
@@ -353,7 +354,7 @@ male: { w: [1, 8], wt: 2, cause: '被流浪雄狮杀死', variants: [
    fact: '流浪雄狮夺取狮群后，常会杀死上一任雄狮留下的幼崽，让母狮更快再次发情、生下自己的后代。这是幼狮死亡的重要原因之一。',
    simba: '雄狮杀幼崽，不是因为残忍，而是生存的逻辑。这是我在野外看过最难受的事之一。',
    choices: [
-    { t: '藏好，一点声音也不出', g: 'IJ', b: .68, s: 'alert', dm: { rock: .1 }, win: '雄狮在河边站了很久，最后往下游走了。{M}一整天都盯着那个方向。', d: { alert: 2 } },
+    { t: '藏好，一点声音也不出', g: 'IT', b: .68, s: 'alert', dm: { rock: .1 }, win: '雄狮在河边站了很久，最后往下游走了。{M}一整天都盯着那个方向。', d: { alert: 2 } },
     { t: '跟着{M}悄悄转移', g: 'SF', b: .64, s: 'bond', win: '{M}没有等。她叼起你们，趁天没亮，沿着河岸往上游走了很远。', d: { bond: 2, hp: -1 } },
     { t: '探出头去看看', g: 'NP', b: .45, s: 'alert', win: '你看见了它。它也看见了你，可它只是打了个哈欠。也许它今天不饿，也许它还没打算留下来。', d: { alert: 3 } }
    ] }
@@ -456,7 +457,7 @@ const GROWTH = [
    fact: '母狮常甩动尾巴逗幼崽扑咬。这种游戏是幼狮最早的“狩猎练习”，锻炼的是扑、抓、咬的协调。',
    choices: [
     { t: '扑上去咬住它', g: 'EP', win: '你一口咬住了尾巴尖，{M}轻轻一甩，你就飞了出去。你爬起来，又扑了上去。', d: { hunt: 2, body: 1 } },
-    { t: '盯着它，等它停下来', g: 'IJ', win: '你盯着尾巴看了很久，等它刚停的那一瞬间，扑！这一次你抓住了。', d: { hunt: 2, alert: 1 } },
+    { t: '盯着它，等它停下来', g: 'TJ', win: '你盯着尾巴看了很久，等它刚停的那一瞬间，扑！这一次你抓住了。', d: { hunt: 2, alert: 1 } },
     { t: '靠着{M}的肚子睡觉', g: 'IF', win: '尾巴甩着甩着，扫在你的背上。你很快睡着了。', d: { bond: 2, hp: 1 } }
    ] },
  { id: 'play', w: [3, 8], title: '打闹', who: ['cub'], needSib: 1,
@@ -489,7 +490,7 @@ const GROWTH = [
    text: '一只彩色的飞龙蜥趴在岩石上晒太阳，头一点一点的。',
    fact: '红头飞龙蜥常在岩石上晒太阳，雄性的头和尾巴颜色鲜艳，会点头宣示领地。对幼狮来说，它们是练习潜行的好对象。',
    choices: [
-    { t: '压低身子，慢慢靠近', g: 'IJ', win: '你压低身子，一点一点挪过去。就差一点——它一溜烟钻进了石缝。', d: { hunt: 2, alert: 1 } },
+    { t: '压低身子，慢慢靠近', g: 'TJ', win: '你压低身子，一点一点挪过去。就差一点——它一溜烟钻进了石缝。', d: { hunt: 2, alert: 1 } },
     { t: '直接扑过去', g: 'EP', win: '你扑了个空，下巴磕在石头上。蜥蜴在旁边的石头上看着你，头又点了一下。', d: { hunt: 1, body: 1, hp: -1 } },
     { t: '学它点头', g: 'NF', win: '你学着它点头。它点一下，你点一下。{M}远远地看着你们。', d: { alert: 1, bond: 1 } }
    ] },
@@ -524,14 +525,14 @@ const GROWTH = [
    choices: [
     { t: '钻进去帮它咬断枝条', g: 'EF', win: '你被刺扎了好几下，但终于咬断了那根枝条。{S}一出来就扑到你身上。', d: { bond: 3, hp: -1 } },
     { t: '叫{M}过来', g: 'SJ', win: '{M}走过来，叼住{S}的后颈，轻轻一拉就拉了出来。', d: { bond: 1, alert: 1 } },
-    { t: '在旁边看它自己怎么出来', g: 'IT', win: '{S}挣扎了很久，最后不挣了，慢慢往后退，自己出来了。你记住了这个办法。', d: { alert: 2 } }
+    { t: '在旁边看它自己怎么出来', g: 'NT', win: '{S}挣扎了很久，最后不挣了，慢慢往后退，自己出来了。你记住了这个办法。', d: { alert: 2 } }
    ] },
  { id: 'vulture', w: [4, 8], title: '秃鹫', who: ['cub'],
    text: '天上有十几只秃鹫在盘旋，一圈一圈，越落越低。远处有什么东西死了。',
    fact: '秃鹫盘旋常常说明附近有动物尸体。狮子和鬣狗都会抬头看秃鹫，从而找到食物。',
    choices: [
-    { t: '看{M}会不会过去', g: 'SJ', win: '{M}看了一会儿，站起来往那边走了。傍晚她回来时，肚子圆圆的。', d: { food: 2, alert: 1 } },
-    { t: '数天上有几只', g: 'IN', win: '你数到七就数乱了。可你记住了：秃鹫往下落的地方，有吃的。', d: { alert: 2, hunt: 1 } },
+    { t: '看{M}会不会过去', g: 'ST', win: '{M}看了一会儿，站起来往那边走了。傍晚她回来时，肚子圆圆的。', d: { food: 2, alert: 1 } },
+    { t: '数天上有几只', g: 'NT', win: '你数到七就数乱了。可你记住了：秃鹫往下落的地方，有吃的。', d: { alert: 2, hunt: 1 } },
     { t: '追着地上的影子跑', g: 'EP', win: '秃鹫的影子从草地上掠过，你追了一圈又一圈，累得趴在地上直喘。', d: { body: 2, hp: -1 } }
    ] },
  { id: 'mongoose', w: [3, 8], title: '獴的一家', who: ['mongoose'],
@@ -539,7 +540,7 @@ const GROWTH = [
    fact: '条纹獴成群生活，常二三十只一起觅食。遇到危险时，它们会挤成一团，看起来像一只大动物。',
    choices: [
     { t: '追上去', g: 'EP', win: '獴群一下子挤成一团，冲你吱吱叫。你吓了一跳，又退回来了。', d: { body: 1, alert: 1 } },
-    { t: '看它们怎么找虫子', g: 'IN', win: '原来石头下面有这么多虫子。你也翻了一块，什么都没找到。', d: { hunt: 1, alert: 1 } },
+    { t: '看它们怎么找虫子', g: 'NT', win: '原来石头下面有这么多虫子。你也翻了一块，什么都没找到。', d: { hunt: 1, alert: 1 } },
     { t: '和{S}比谁先跑回窝', g: 'ET', win: '你们俩一路撞回窝里，滚在一起。', d: { body: 1, bond: 1 }, sib: 1,
       alt: { t: '一口气跑回窝里', g: 'ET', win: '你一路冲回窝里，撞在{M}身上才停下来。', d: { body: 1, bond: 1 } } }
    ] },
@@ -556,7 +557,7 @@ const GROWTH = [
    fact: '幼狮大约六到八周开始尝肉，但还要吃奶到六七个月大。最先学会吃肉的幼崽，常常长得更壮。',
    choices: [
     { t: '扑上去撕咬', g: 'ET', win: '你咬住一块肉，拼命往后扯，扯得摔了个跟头。嘴里全是新的味道。', d: { hunt: 2, food: 3 } },
-    { t: '先学{M}怎么吃', g: 'SJ', win: '你看着{M}从哪里下嘴，学着她的样子，从软的地方开始。', d: { hunt: 2, food: 2 } },
+    { t: '先学{M}怎么吃', g: 'TJ', win: '你看着{M}从哪里下嘴，学着她的样子，从软的地方开始。', d: { hunt: 2, food: 2 } },
     { t: '让{S}先吃', g: 'FI', win: '{S}吃得满脸是血，回头冲你叫了一声。你也凑上去了。', d: { bond: 2, food: 2 }, sib: 1,
       alt: { t: '等{M}先吃', g: 'FI', win: '你趴在一旁，等{M}吃了几口，她用鼻子把一块肉推到你面前。', d: { bond: 2, food: 2 } } }
    ] },
@@ -564,7 +565,7 @@ const GROWTH = [
    text: '{S}背对着你，正在拍一只蚂蚱。它完全没有注意到你。',
    fact: '幼狮之间的偷袭游戏是在练习潜行。成年母狮捕猎时，常常要匍匐前进几十米，才发起最后的冲刺。',
    choices: [
-    { t: '压低身子，一点一点挪过去', g: 'IJ', win: '你爬到它身后才扑出去。{S}吓得跳了起来。你第一次偷袭成功了。', d: { hunt: 3 } },
+    { t: '压低身子，一点一点挪过去', g: 'IT', win: '你爬到它身后才扑出去。{S}吓得跳了起来。你第一次偷袭成功了。', d: { hunt: 3 } },
     { t: '直接冲过去', g: 'EP', win: '你还没冲到，{S}就听见了，转身和你撞在一起。', d: { body: 2 } },
     { t: '帮它一起抓蚂蚱', g: 'EF', win: '你们俩一起扑，蚂蚱跳走了。你们俩撞在一起，都笑了。', d: { bond: 2, hunt: 1 } }
    ] },
@@ -598,7 +599,7 @@ const GROWTH = [
    fact: '母狮用低沉、轻柔的叫声召唤幼崽，幼崽则用“喵”声回应。在高草里，这是它们找到彼此的方式。',
    choices: [
     { t: '马上“喵”一声回应', g: 'EF', win: '你“喵”了一声，{M}循着声音找到了你，用头蹭了蹭你。', d: { bond: 2 } },
-    { t: '确认是她以后再出去', g: 'IJ', win: '你听了两遍，又闻了闻风，确定是{M}，才从灌丛里钻出来。', d: { alert: 2 } },
+    { t: '确认是她以后再出去', g: 'TJ', win: '你听了两遍，又闻了闻风，确定是{M}，才从灌丛里钻出来。', d: { alert: 2 } },
     { t: '藏起来跟她玩捉迷藏', g: 'NP', win: '你藏在草里一声不吭。{M}找了你很久，最后一口叼住了你的后颈。', d: { alert: 1, hunt: 1 } }
    ] }
 ];
@@ -704,7 +705,7 @@ function makeEngine(D, rng) {
       hp: 8, food: 6, hunt: 0, body: 1, alert: 1, bond: 3,
       sibs, born: n + 1, den: pick(Object.keys(D.DENS)), dens: [],
       week: 0, slot: -1, plan: plan(), queue: [], flags: {}, used: new Set(),
-      mb: { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 },
+      mb: { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 }, dim: { EI: [0, 0], SN: [0, 0], TF: [0, 0], JP: [0, 0] },
       dead: null, done: false, log: [], decisions: 0, threats: 0, simba: TUNE.simbaUses,
       snake: pick(['adder', 'cobra', 'mamba']), hungerN: 0, cur: null, patrolLog: []
     };
@@ -738,7 +739,19 @@ function makeEngine(D, rng) {
     }
     return ch;
   }
-  function tag(g) { for (const c of g || '') S.mb[c]++; }
+  // 计分：和“随便选”的期望相比，玩家在每个维度上多偏了多少
+  function tag(g, opts) {
+    for (const c of g || '') S.mb[c]++;
+    if (!opts || opts.length < 2) return;
+    const n = opts.length;
+    for (const [A, B] of ['EI', 'SN', 'TF', 'JP']) {
+      const v = o => ((o.g || '').includes(A) ? 1 : 0) - ((o.g || '').includes(B) ? 1 : 0);
+      const vals = opts.map(v), exp = vals.reduce((a, x) => a + x, 0) / n;
+      const span = Math.max(...vals.map(x => Math.abs(x - exp)));
+      if (!span) continue;
+      const d = S.dim[A + B]; d[0] += v({ g }) - exp; d[1] += span;
+    }
+  }
 
   /* ---------- 周开始 ---------- */
   function startWeek() {
@@ -854,7 +867,7 @@ function makeEngine(D, rng) {
   function choose(i) {
     const ev = S.cur, c = ev.choices[i];
     S.decisions++;
-    tag(c.g);
+    tag(c.g, ev.choices);
     if (ev.type === 'move') {
       S.den = c.den; S.dens.push(c.den);
       const ch = apply({ bond: 1 });
@@ -909,13 +922,19 @@ function makeEngine(D, rng) {
     return { ok: false, hurt: true, text, ch: { ...ch, ...ch3 }, fact: ev.fact };
   }
 
-  function mbti() {
-    const m = S.mb;
-    const pickL = (a, b, tie) => m[a] > m[b] ? a : m[b] > m[a] ? b : tie;
-    return pickL('E', 'I', S.bond >= S.alert ? 'E' : 'I') + pickL('S', 'N', 'S') + pickL('T', 'F', S.body > S.bond ? 'T' : 'F') + pickL('J', 'P', 'J');
+  // 每个维度：pct = 偏向前一个字母的百分比（50 = 完全居中）
+  function mbtiDetail() {
+    const tie = { EI: S.bond >= S.alert ? 'E' : 'I', SN: S.alert >= S.hunt ? 'S' : 'N', TF: S.body + S.hunt > S.bond * 2 ? 'T' : 'F', JP: S.alert >= S.body ? 'J' : 'P' };
+    return ['EI', 'SN', 'TF', 'JP'].map(k => {
+      const [sc, span] = S.dim[k];
+      const pct = span ? Math.round(50 + 50 * Math.max(-1, Math.min(1, sc / span * 2.2))) : 50;
+      const letter = pct > 50 ? k[0] : pct < 50 ? k[1] : tie[k];
+      return { k, a: k[0], b: k[1], pct, letter, weak: Math.abs(pct - 50) < 8 };
+    });
   }
+  function mbti() { return mbtiDetail().map(d => d.letter).join(''); }
 
-  return { newGame, next, choose, askSimba, mbti, alive, get S() { return S; }, TUNE, PER_WEEK };
+  return { newGame, next, choose, askSimba, mbti, mbtiDetail, alive, get S() { return S; }, TUNE, PER_WEEK };
 }
 if (typeof module !== 'undefined') module.exports = { makeEngine };
 
@@ -1522,8 +1541,7 @@ function report() {
   const S = E.S, type = E.mbti(), M = D.MOTHER.cn;
   const survived = !S.dead;
   const days = survived ? 56 : S.dead.day;
-  const pairs = [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']];
-  const bars = pairs.map(([a, b]) => { const t = (S.mb[a] + S.mb[b]) || 1, pa = Math.round(S.mb[a] / t * 100); return `<div class="mb"><span>${D.MBTI_TXT[a]} ${a}</span><div class="b"><i style="width:${pa}%"></i></div><span>${b} ${D.MBTI_TXT[b]}</span></div>`; }).join('');
+  const bars = E.mbtiDetail().map(d => { const pa = d.pct, lead = d.letter, lp = lead === d.a ? pa : 100 - pa; return `<div class="mb"><span>${D.MBTI_TXT[d.a]} ${d.a}</span><div class="b"><i style="width:${pa}%"></i></div><span>${d.b} ${D.MBTI_TXT[d.b]}</span></div><p class="mbn">${pa === 50 ? `两边各半，按体格与羁绊判为${D.MBTI_TXT[lead]}` : d.weak ? `倾向不明显（${D.MBTI_TXT[lead]} ${lp}%）` : `${D.MBTI_TXT[lead]} ${lp}%`}</p>`; }).join('');
   const nl = note();
   const fam = S.sibs.map(s => `<li>${s.cn} ${s.name}（${SX(s.sex)}）：${s.alive ? '活到了第八周' : `第 ${s.day} 天，${s.cause}`}</li>`).join('');
   const st = D.STATS.map(([k, n]) => `<span class="chip">${n} ${S[k]}</span>`).join('');
