@@ -1497,18 +1497,18 @@ const MAP = (() => {
     const cubK = sx => (S.week <= 2 ? 'cub0' : S.week <= 5 ? 'cub1' : 'cub2') + (sx || 'f');
     const list = [];
     const sibs = S.sibs.filter(s => s.alive);
-    list.push({ id: 'me', k: S.dead ? 'cub0' + S.sex : cubK(S.sex), s: 40, x: den[0], y: den[1], label: '你', cls: 'me' + (S.dead ? ' dead' : '') }); const sz = 1;
-    sibs.forEach((s, i) => { const a = -0.6 + i * 1.05; list.push({ id: 'sib' + s.name, k: cubK(s.sex), s: 28, x: den[0] + Math.cos(a) * 32, y: den[1] + Math.sin(a) * 28 }); });
+    list.push({ id: 'me', k: S.dead ? 'cub0' + S.sex : cubK(S.sex), s: 20, x: den[0], y: den[1], label: '你', cls: 'me' + (S.dead ? ' dead' : '') }); const sz = 1;
+    sibs.forEach((s, i) => { const a = -1.4 + i * 0.85; list.push({ id: 'sib' + s.name, k: cubK(s.sex), s: 14, x: den[0] + Math.cos(a) * 16, y: den[1] + Math.sin(a) * 14 }); });
     const away = st.momAway;
-    const mom = clampP(away === 'snare' ? [den[0] - 64, den[1] + 26] : away ? HUNT : [den[0] - 34, den[1] + 22]);
-    list.push({ id: 'mom', k: 'mom', s: 36, x: mom[0], y: mom[1], label: '纳塞里安' });
+    const mom = clampP(away === 'snare' ? [den[0] - 64, den[1] + 26] : away ? HUNT : [den[0] - 20, den[1] + 12]);
+    list.push({ id: 'mom', k: 'mom', s: 18, x: mom[0], y: mom[1], label: '纳塞里安' });
     if (ev && ev.type === 'threat') {
       const k = (ev.who || [])[0];
       if (k && !['flood', 'hunger', 'snare'].includes(k)) {
         const o = origin(k, den), t = ['hippo', 'croc'].includes(k) ? [den[0] + 8, (den[1] + riverY(den[0])) / 2] : near(den, o, k === 'poison' ? 44 : 56);
         const tt = clampP(t); list.push({ id: 'th' + k, k, s: 42, x: tt[0], y: tt[1], from: o, alarm: 1 });
       }
-      if (k === 'snare') list.push({ id: 'snare', k: 'snare', s: 18, x: mom[0] + 14, y: mom[1] + 12, alarm: 1 });
+      if (k === 'snare') list.push({ id: 'snare', k: 'snare', s: 16, x: mom[0] + 12, y: mom[1] + 8, alarm: 1 });
     }
     if (ev && ev.type === 'growth') {
       const k = (ev.who || [])[0];
@@ -1518,7 +1518,7 @@ const MAP = (() => {
         list.push({ id: 'gr' + k, k, s: 40, x: spot[0], y: spot[1], from: clampP(from) });
       }
     }
-    if (scene === 'pride') [[PLAIN[0] - 6, PLAIN[1] + 2, 'mom'], [PLAIN[0] + 26, PLAIN[1] + 6, 'mom'], [PLAIN[0] + 24, PLAIN[1] + 40, 'male']].forEach(([x, y, k], i) => list.push({ id: 'p' + i, k, s: 30, x, y, from: [x + 20, y - 20] }));
+    if (scene === 'pride') [[PLAIN[0] - 6, PLAIN[1] + 2, 'mom'], [PLAIN[0] + 26, PLAIN[1] + 6, 'mom'], [PLAIN[0] + 24, PLAIN[1] + 40, 'male']].forEach(([x, y, k], i) => list.push({ id: 'p' + i, k, s: k === 'mom' ? 15 : 30, x, y, from: [x + 20, y - 20] }));
     if (st.truck) { const tx = st.truck === 'rescue' ? den[0] + 30 : st.truckX; list.push({ id: 'truck', k: 'patrol', s: 34, x: tx, y: ROAD(tx) - 6, from: [tx - 80, ROAD(tx - 80) - 6] }); }
     if (st.simba) list.push({ id: 'simba', k: 'simba', s: 34, x: den[0] + 58, y: ROAD(den[0] + 58) - 30, from: [den[0] + 30, ROAD(den[0] + 30) - 6] });
     place(list);
